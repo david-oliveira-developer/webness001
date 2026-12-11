@@ -26,4 +26,10 @@ class HelloController
     {
         return new Response('Dá-lhe,Zumira!');
     }
+
+    #[Route('/peia')]
+    public function peia(): Response
+    {
+        return new Response('Toma minha peia, murrinha!');
+    }
 }
