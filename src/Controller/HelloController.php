@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Controller;
+
+// use Symfony\Component\Routing\Annotation\Route;
+
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+class HelloController
+{
+    #[Route('/')]
+    public function index(): Response
+    {
+        return new Response('Seu gay de pantufa!');
+    }
+    #[Route('/tanga')]
+    public function tanga(): Response
+    {
+        return new Response('Seu gay de tanga!');
+    }
+}
