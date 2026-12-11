@@ -38,4 +38,10 @@ class HelloController
     {
         return new Response('Tranca rua, chega!');
     }
+
+    #[Route('/jaca')]
+    public function jaca(): Response
+    {
+        return new Response('Chupa essa jaca!');
+    }
 }
