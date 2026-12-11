@@ -14,9 +14,16 @@ class HelloController
     {
         return new Response('Seu gay de pantufa!');
     }
+    
     #[Route('/tanga')]
     public function tanga(): Response
     {
         return new Response('Seu gay de tanga!');
+    }
+
+    #[Route('/zumira')]
+    public function zumira(): Response
+    {
+        return new Response('Dá-lhe,Zumira!');
     }
 }
