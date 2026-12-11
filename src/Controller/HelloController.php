@@ -44,4 +44,10 @@ class HelloController
     {
         return new Response('Chupa essa jaca!');
     }
+
+    #[Route('/tetas')]
+    public function tetas(): Response
+    {
+        return new Response('Mama minha tetinha, otário!');
+    }
 }
