@@ -50,4 +50,10 @@ class HelloController
     {
         return new Response('Mama minha tetinha, otário!');
     }
+
+    #[Route('/tumbalacatumba')]
+    public function tumbalacatumba(): Response
+    {
+        return new Response('Tumbalacatumba tumba tá!');
+    }
 }
