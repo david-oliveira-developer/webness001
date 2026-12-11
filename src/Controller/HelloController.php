@@ -32,4 +32,10 @@ class HelloController
     {
         return new Response('Toma minha peia, murrinha!');
     }
+
+    #[Route('/tranca')]
+    public function tranca(): Response
+    {
+        return new Response('Tranca rua, chega!');
+    }
 }
