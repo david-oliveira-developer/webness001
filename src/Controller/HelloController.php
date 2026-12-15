@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use function Symfony\Component\String\u;
 
 class HelloController
 {
@@ -55,5 +56,13 @@ class HelloController
     public function tumbalacatumba(): Response
     {
         return new Response('Tumbalacatumba tumba tá!');
+    }
+
+    #[Route('/coringa/{slug}')]
+    public function rotaCoringa(?string $slug = null): Response
+    {
+        $novoSlug = str_replace('-', ' ', $slug ?? '');
+        $novoSlug = u($novoSlug)->title(true);
+        return new Response('Pode se chegar, ' . $novoSlug);
     }
 }
