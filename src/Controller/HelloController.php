@@ -4,16 +4,37 @@ namespace App\Controller;
 
 // use Symfony\Component\Routing\Annotation\Route;
 
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use function Symfony\Component\String\u;
 
-class HelloController
+class HelloController extends AbstractController
+
 {
+    // #[Route('/')]
+    // public function index(): Response
+    // {
+    //     return new Response('Seu gay de pantufa!');
+    // }
+
     #[Route('/')]
     public function index(): Response
     {
-        return new Response('Seu gay de pantufa!');
+
+        $users = [
+            ['name' => 'Fabíola Fidelis', 'vontade' => 'Chupar essa buceta rosinha'],
+            ['name' => 'Vanessa Cavalcante', 'vontade' => 'Meter a macaxeira só pela tesa'],
+            ['name' => 'Joyce Cris', 'vontade' => 'Comer aquele cu no pelo só de vingança'],
+        ];
+
+        // dump($users);
+        // exit;
+
+        return $this->render('hello/homepage.html.twig', [
+            'title' => 'Meu CU',
+            'users' => $users,
+        ]);
     }
     
     #[Route('/tanga')]
