@@ -18,8 +18,8 @@ class HelloController extends AbstractController
     //     return new Response('Seu gay de pantufa!');
     // }
 
-    #[Route('/')]
-    public function index(): Response
+    #[Route('/julita')]
+    public function julita(): Response
     {
 
         $users = [
@@ -31,7 +31,7 @@ class HelloController extends AbstractController
         // dump($users);
         // exit;
 
-        return $this->render('hello/homepage.html.twig', [
+        return $this->render('hello/hello.html.twig', [
             'title' => 'Meu CU',
             'users' => $users,
         ]);
