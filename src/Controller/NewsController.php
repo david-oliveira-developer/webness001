@@ -8,13 +8,14 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class NewsController extends AbstractController
 
 {
     
-    #[Route('api/news/{id}', name: 'app_webness_news')]
-    public function news(?String $id = null): Response
+    #[Route('/api/news/{id}', name: 'app_webness_news')]
+    public function news(?int $id = null): Response
     {
         // $tropeira = 'Tropeira';
         // dd('Rota: ' . $id);
@@ -149,4 +150,12 @@ class NewsController extends AbstractController
         //     'Tropeira' => $tropeira,
         // ]);
     }
+
+    // #[Route('/news/{id}', name: 'app_webness_news')]
+    // public function news2(?int $id = null, HttpClientInterface $httpClientInterface)
+    // {        
+    //     $response = $httpClientInterface->request('GET', 'http://127.0.0.1:8000/api/news/' . $id);
+    //     dump($response->toArray());
+    //     exit;
+    // }
 }

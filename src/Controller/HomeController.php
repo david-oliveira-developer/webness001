@@ -4,6 +4,9 @@ namespace App\Controller;
 
 // use Symfony\Component\Routing\Annotation\Route;
 
+// use App\Service\StringManipulationService;
+
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -24,8 +27,18 @@ class HomeController extends AbstractController
     }
 
     #[Route('/category', name: 'app_webness_category')]
-    public function category(): Response
+    // public function category(StringManipulationService $stringManipulationService): Response
+    // public function category(): Response
+    public function category(LoggerInterface $logger): Response
     {
+
+    $logger->info('Acessou esta bosta!');
+    $logger->error('Deu ruim, viu?');
+    $logger->warning('Cuidado, zé ruela!');
+
+        // $teste = "estou-testando-os-hífens";
+
+        // dd($stringManipulationService->removeHifen($teste));
 
         $users = [
             ['name' => 'Fabíola Fidelis', 'vontade' => 'Chupar essa buceta rosinha'],
