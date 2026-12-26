@@ -3,13 +3,14 @@
 namespace App\Controller;
 
 // use Symfony\Component\Routing\Annotation\Route;
-
 // use App\Service\StringManipulationService;
 
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class HomeController extends AbstractController
 
@@ -53,6 +54,81 @@ class HomeController extends AbstractController
             'title' => 'Um xero',
             'Malaveia' => $malaveia,
             'users' => $users,
+            'usuarios' => $this->getUsers(),
+        ]);
+    }
+
+    #[Route('/peia', name: 'app_webness_peia')]
+    public function peia(HttpClientInterface $httpClient): Response
+    {
+        
+        $atola = 'Atola';
+        return $this->render('peia/peia.html.twig', [
+            'title' => 'Agora vai',
+            'Atola' => $atola,
+            'Acunha' => $this->getAcunha($httpClient)
+        ]);
+    }
+
+    public function getAcunha($httpClient) {
+        $url = "https://davidbarreto.com.br/educacao/educacao.json";
+        $html = $httpClient->request('GET', $url);
+        $acunha = $html->toArray();
+
+        return $acunha;
+    }
+
+    public function getUsers() {
+        $usuarios = [
+            [
+                "titulo" => "Malavéia se foi",
+                "descricao" => "murriu apoi vorta",
+                "imagem" => "https://exemplo.com/imagem01.jpg",
+                "criacao" => new \DateTime("2026-12-25 19:08")
+            ],
+
+            [
+                "titulo" => "Madagastar olodum",
+                "descricao" => "É uma pleura mesmo",
+                "imagem" => "https://exemplo.com/imagem02.jpg",
+                "criacao" => new \DateTime("2026-12-25 19:09")
+            ],
+
+            [
+                "titulo" => "Donde tu reeeim, hein?",
+                "descricao" => "Tu sabes que o que tu queres tá guardado, né?",
+                "imagem" => "https://exemplo.com/imagem03.jpg",
+                "criacao" => new \DateTime("2026-12-25 19:10")
+            ],
+        ];
+
+        return $usuarios;
+    }
+
+    #[Route('/mijo', name: 'app_webness_mijo')]
+    public function mijo(Request $request): Response
+    {
+        $nome = "";
+        $sobrenome = "";
+
+        if ($request->query->get('nome')) {
+            $nome = $request->query->get('nome');
+        }
+
+        if ($request->query->get('sobrenome')) {
+            $sobrenome = $request->query->get('sobrenome');
+        }
+
+        $mijei = 'Mijei';
+        // dd($slug);
+        // dump($slug);
+        dump($nome);
+        dump($sobrenome);
+        return $this->render('mijo/mijo.html.twig', [
+            'title' => 'Um xero',
+            'Mijei' => $mijei,
+            'Nome' => $nome,
+            'Sobrenome' => $sobrenome,
         ]);
     }
 }

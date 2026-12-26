@@ -49,11 +49,11 @@ class HelloController extends AbstractController
         return new Response('Dá-lhe,Zumira!');
     }
 
-    #[Route('/peia')]
-    public function peia(): Response
-    {
-        return new Response('Toma minha peia, murrinha!');
-    }
+    // #[Route('/peia')]
+    // public function peia(): Response
+    // {
+    //     return new Response('Toma minha peia, murrinha!');
+    // }
 
     #[Route('/tranca')]
     public function tranca(): Response

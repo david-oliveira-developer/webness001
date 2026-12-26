@@ -9,6 +9,7 @@
         <link rel="icon" sizes="16x16" href="{{ asset('img/mortarboard.png') }}">
         <script src="/docs/5.3/assets/js/color-modes.js"></script>
         {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
         <!-- CSS principal -->
         <link href="{{ asset('css/style.css') }}" rel="stylesheet">
         {% endblock %}
@@ -23,6 +24,7 @@
     <body>
         {% block body %}
         {% block javascripts %}
+            {{ encore_entry_script_tags('app') }}
         {% endblock %}
         {% endblock %}
     </body>
