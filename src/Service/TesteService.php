@@ -2,6 +2,7 @@
 
 namespace App\Service;
 
+use Psr\Cache\CacheItemInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 
@@ -22,7 +23,8 @@ class TesteService
     }
 
     public function getAcunha() {
-        $peidorreiro = $this->cache->get('peidorreiro', function () {
+        $peidorreiro = $this->cache->get('peidorreiro', function (CacheItemInterface $cacheItem) {
+            $cacheItem->expiresAfter(60);
             $url = "https://davidbarreto.com.br/educacao/educacao.json";
             $html = $this->httpClient->request('GET', $url);
             $acunha = $html->toArray();
