@@ -34,6 +34,10 @@ class HomeController extends AbstractController
     public function category(LoggerInterface $logger): Response
     {
 
+    // dd($this->getParameter('kernel.project_dir'));
+    // dd($this->getParameter('images_directory'));
+    // dd($this->getParameter('principal_img'));
+
     $logger->info('Acessou esta bosta!');
     $logger->error('Deu ruim, viu?');
     $logger->warning('Cuidado, zé ruela!');
@@ -56,6 +60,7 @@ class HomeController extends AbstractController
             'Malaveia' => $malaveia,
             'users' => $users,
             'usuarios' => $this->getUsers(),
+            // 'urlLogo' => $this->getParameter('principal_img'),
         ]);
     }
 
