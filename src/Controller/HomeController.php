@@ -5,12 +5,13 @@ namespace App\Controller;
 // use Symfony\Component\Routing\Annotation\Route;
 // use App\Service\StringManipulationService;
 
+use App\Service\TesteService;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
+// use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class HomeController extends AbstractController
 
@@ -59,24 +60,18 @@ class HomeController extends AbstractController
     }
 
     #[Route('/peia', name: 'app_webness_peia')]
-    public function peia(HttpClientInterface $httpClient): Response
+    public function peia(TesteService $testeService): Response
     {
         
         $atola = 'Atola';
         return $this->render('peia/peia.html.twig', [
             'title' => 'Agora vai',
             'Atola' => $atola,
-            'Acunha' => $this->getAcunha($httpClient)
+            'Acunha' => $testeService->getAcunha()
         ]);
     }
-
-    public function getAcunha($httpClient) {
-        $url = "https://davidbarreto.com.br/educacao/educacao.json";
-        $html = $httpClient->request('GET', $url);
-        $acunha = $html->toArray();
-
-        return $acunha;
-    }
+    
+    
 
     public function getUsers() {
         $usuarios = [
